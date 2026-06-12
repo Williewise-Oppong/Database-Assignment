@@ -1,0 +1,443 @@
+1a.create table membership(
+    -> MEM_NUM     INT             NOT NULL,
+    -> MEM_FNAME   VARCHAR(30)     NOT NULL,
+    -> MEM_LNAME   VARCHAR(30)     NOT NULL,
+    -> MEM_STREET  VARCHAR(50),
+    -> MEM_CITY    VARCHAR(30),
+    -> MEM_STATE   CHAR(2),
+    -> MEM_ZIP     VARCHAR(10),
+    -> MEM_BALANCE DECIMAL(8,2)    DEFAULT 0,
+    -> CONSTRAINT PK_MEMBERSHIP PRIMARY KEY (MEM_NUM)
+    -> );
+
+1b. create table price(
+    -> PRICE_CODE INT NOT NULL,
+    -> PRICE_DESCRIPTION   VARCHAR(30),
+    -> PRICE_RENTFEE       DECIMAL(6,2),
+    -> PRICE_DAILYLATEFEE  DECIMAL(6,2),
+    -> CONSTRAINT PK_PRICE PRIMARY KEY (PRICE_CODE)
+    -> );
+
+1c.create table movie(
+    -> MOVIE_NUM INT NOT NULL,
+    -> MOVIE_TITLE VARCHAR(100) NOT NULL,
+    -> MOVIE_YEAR YEAR,
+    -> MOVIE_COST  DECIMAL(8,2),
+    -> MOVIE_GENRE VARCHAR(20),
+    -> PRICE_CODE  INT,
+    -> CONSTRAINT PK_MOVIE PRIMARY KEY (MOVIE_NUM),
+    -> CONSTRAINT FK_MOVIE_PRICE FOREIGN KEY (PRICE_CODE) REFERENCES PRICE(PRICE_CODE)
+    -> );
+
+1d.create table rental(
+    -> RENT_NUM INT NOT NULL,
+    -> RENT_DATE DATE NOT NULL,
+    -> MEM_NUM INT NOT NULL,
+    -> CONSTRAINT PK_RENTAL PRIMARY KEY(RENT_NUM),
+    -> CONSTRAINT FK_RENTAL_MEMBERSHIP FOREIGN KEY (MEM_NUM) REFERENCES MEMBERSHIP(MEM_NUM)
+    -> );
+
+1e.create table video(
+    -> VID_NUM INT NOT NULL,
+    -> VID_INDATE DATE,
+    -> MOVIE_NUM INT NOT NULL,
+    -> CONSTRAINT PK_VIDEO PRIMARY KEY (VID_NUM),
+    -> CONSTRAINT FK_VIDEO_MOVIE FOREIGN KEY (MOVIE_NUM) REFERENCES MOVIE(MOVIE_NUM)
+    -> );
+
+1f.create table detailrental(
+    -> RENT_NUM INT NOT NULL,
+    -> VID_NUM INT NOT NULL,
+    -> DETAIL_FEE DECIMAL(6,2),
+    -> DETAIL_DUEDATE DATE,
+    -> DETAIL_RETURNDATE DATE,
+    -> DETAIL_DAILYLATEFEE DECIMAL(6,2),
+    -> CONSTRAINT PK_DETAILRENTAL PRIMARY KEY (RENT_NUM, VID_NUM),
+    -> CONSTRAINT FK_DETAIL_RENTAL FOREIGN KEY (RENT_NUM) REFERENCES RENTAL(RENT_NUM),
+    -> CONSTRAINT FK_DETAIL_VIDEO FOREIGN KEY (VID_NUM) REFERENCES VIDEO(VID_NUM)
+    -> );
+
+2a.insert into membership values
+    -> (102,'Tami','Dawson','2632 Takli Circle','Norene','TN','37136',11),
+    -> (103,'Curt','Knight','4025 Cornell Court','Flatgap','KY','41219',6),
+    -> (104,'Jamal','Melendez','788 East 145th Avenue','Quebeck','TN','38579',0),
+    -> (105,'Iva','Mcclain','6045 Musket Ball Circle','Summit','KY','42783',15),
+    -> (106,'Miranda','Parks','4469 Maxwell Place','Germantown','TN','38183',0),
+    -> (107,'Rosario','Elliott','7578 Danner Avenue','Columbia','TN','38402',5),
+    -> (108,'Mattie','Guy','4390 Evergreen Street','Lily','KY','40740',0),
+    -> (109,'Clint','Ochoa','1711 Elm Street','Greeneville','TN','37745',10),
+    -> (110,'Lewis','Rosales','4524 Southwind Circle','Counce','TN','38326',0),
+    -> (111,'Stacy','Mann','2789 East Cook Avenue','Murfreesboro','TN','37132',8),
+    -> (112,'Luis','Trujillo','7267 Melvin Avenue','Heiskell','TN','37754',3),
+    -> (113,'Minnie','Gonzales','6430 Vasili Drive','Williston','TN','38076',0);
+
+2b.insert into price values
+    -> (1,'Standard',2.00,1.00),
+    -> (2,'New Release',3.50,3.00),
+    -> (3,'Discount',1.50,1.00),
+    -> (4,'Weekly Special',1.00,0.50);
+
+2c.insert into movie values
+    -> (1234,'The Cesar Family Christmas',2014,39.95,'FAMILY',2),
+    -> (1235,'Smokey Mountain Wildlife',2011,59.95,'ACTION',1),
+    -> (1236,'Richard Goodhope',2015,59.95,'DRAMA',2),
+    -> (1237,'Beatnik Fever',2014,29.95,'COMEDY',2),
+    -> (1238,'Constant Companion',2015,89.95,'DRAMA',NULL),
+    -> (1239,'Where Hope Dies',2005,25.49,'DRAMA',3),
+    -> (1245,'Time to Burn',2012,45.49,'ACTION',1),
+    -> (1246,'What He Doesnt Know',2013,58.29,'COMEDY',1);
+
+2d.insert into rental values
+    -> (1001,'2016-03-01',103),
+    -> (1002,'2016-03-01',105),
+    -> (1003,'2016-03-02',102),
+    -> (1004,'2016-03-02',110),
+    -> (1005,'2016-03-02',111),
+    -> (1006,'2016-03-02',107),
+    -> (1007,'2016-03-02',104),
+    -> (1008,'2016-03-03',105),
+    -> (1009,'2016-03-03',111);
+
+2e.insert into video values
+    -> (54321,'2015-06-18',1234),
+    -> (54324,'2015-06-18',1234),
+    -> (54325,'2015-06-18',1234),
+    -> (34341,'2014-01-22',1235),
+    -> (34342,'2014-01-22',1235),
+    -> (34366,'2016-03-02',1236),
+    -> (34367,'2016-03-02',1236),
+    -> (34368,'2016-03-02',1236),
+    -> (34369,'2016-03-02',1236),
+    -> (44392,'2015-10-21',1237),
+    -> (44397,'2015-10-21',1237),
+    -> (59237,'2016-02-14',1237),
+    -> (61388,'2014-01-25',1239),
+    -> (61353,'2013-01-28',1245),
+    -> (61354,'2013-01-28',1245),
+    -> (61367,'2015-07-30',1246),
+    -> (61369,'2015-07-30',1246);
+
+2f.insert into detailrental values
+    -> (1001,34342,2.00,'2016-03-04','2016-03-02',NULL),
+    -> (1001,61353,2.00,'2016-03-04','2016-03-03',1.00),
+    -> (1002,59237,3.50,'2016-03-04','2016-03-04',3.00),
+    -> (1003,54325,3.50,'2016-03-04','2016-03-09',3.00),
+    -> (1003,61369,2.00,'2016-03-06','2016-03-09',1.00),
+    -> (1003,61388,0.00,'2016-03-06','2016-03-09',1.00),
+    -> (1004,44392,3.50,'2016-03-05','2016-03-07',3.00),
+    -> (1004,34367,3.50,'2016-03-05','2016-03-07',3.00),
+    -> (1004,34341,2.00,'2016-03-07','2016-03-07',1.00),
+    -> (1005,34342,2.00,'2016-03-07','2016-03-05',1.00),
+    -> (1005,44397,3.50,'2016-03-05','2016-03-05',3.00),
+    -> (1006,34366,3.50,'2016-03-05','2016-03-04',3.00),
+    -> (1006,61367,2.00,'2016-03-07',NULL,1.00),
+    -> (1007,34368,3.50,'2016-03-05',NULL,3.00),
+    -> (1008,34369,3.50,'2016-03-05','2016-03-05',3.00),
+    -> (1009,54324,3.50,'2016-03-05',NULL,3.00),
+    -> (1001,34366,3.50,'2016-03-04','2016-03-02',3.00);
+
+3.Before:
+SELECT * FROM MOVIE WHERE MOVIE_NUM = 1245;
++-----------+--------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE  | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------+------------+------------+-------------+------------+
+|      1245 | Time to Burn |       2012 |      45.49 | ACTION      |          1 |
++-----------+--------------+------------+------------+-------------+------------+
+
+Command:
+ UPDATE MOVIE SET MOVIE_YEAR = 2010 WHERE MOVIE_NUM = 1245;
+
+After:
+SELECT * FROM MOVIE WHERE MOVIE_NUM = 1245;
++-----------+--------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE  | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------+------------+------------+-------------+------------+
+|      1245 | Time to Burn |       2010 |      45.49 | ACTION      |          1 |
++-----------+--------------+------------+------------+-------------+------------+
+
+4.Before:
+ SELECT * FROM MOVIE WHERE MOVIE_GENRE = 'ACTION';
++-----------+--------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE              | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------------------+------------+------------+-------------+------------+
+|      1235 | Smokey Mountain Wildlife |       2011 |      59.95 | ACTION      |          1 |
+|      1245 | Time to Burn             |       2010 |      45.49 | ACTION      |          1 |
++-----------+--------------------------+------------+------------+-------------+------------+
+
+Command:
+UPDATE MOVIE SET PRICE_CODE = 3 WHERE MOVIE_GENRE = 'ACTION';
+
+After:
+SELECT * FROM MOVIE WHERE MOVIE_GENRE = 'ACTION';
++-----------+--------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | MOVIE_TITLE              | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------------------+------------+------------+-------------+------------+
+|      1235 | Smokey Mountain Wildlife |       2011 |      59.95 | ACTION      |          3 |
+|      1245 | Time to Burn             |       2010 |      45.49 | ACTION      |          3 |
++-----------+--------------------------+------------+------------+-------------+------------+
+
+5.Before:
+SELECT PRICE_RENTFEE FROM PRICE;
++---------------+
+| PRICE_RENTFEE |
++---------------+
+|          2.00 |
+|          3.50 |
+|          1.50 |
+|          1.00 |
++---------------+
+
+Command:
+ UPDATE PRICE SET PRICE_RENTFEE = PRICE_RENTFEE + 0.50;
+
+After:
+SELECT PRICE_RENTFEE FROM PRICE;
++---------------+
+| PRICE_RENTFEE |
++---------------+
+|          2.50 |
+|          4.00 |
+|          2.00 |
+|          1.50 |
++---------------+
+
+6. SELECT MOVIE_TITLE,MOVIE_YEAR,MOVIE_GENRE FROM MOVIE;
++----------------------------+------------+-------------+
+| MOVIE_TITLE                | MOVIE_YEAR | MOVIE_GENRE |
++----------------------------+------------+-------------+
+| The Cesar Family Christmas |       2014 | FAMILY      |
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Richard Goodhope           |       2015 | DRAMA       |
+| Beatnik Fever              |       2014 | COMEDY      |
+| Constant Companion         |       2015 | DRAMA       |
+| Where Hope Dies            |       2005 | DRAMA       |
+| Time to Burn               |       2010 | ACTION      |
+| What He Doesnt Know        |       2013 | COMEDY      |
++----------------------------+------------+-------------+
+
+7. SELECT MOVIE_TITLE,MOVIE_YEAR,MOVIE_GENRE FROM MOVIE ORDER BY MOVIE_YEAR DESC;
++----------------------------+------------+-------------+
+| MOVIE_TITLE                | MOVIE_YEAR | MOVIE_GENRE |
++----------------------------+------------+-------------+
+| Richard Goodhope           |       2015 | DRAMA       |
+| Constant Companion         |       2015 | DRAMA       |
+| The Cesar Family Christmas |       2014 | FAMILY      |
+| Beatnik Fever              |       2014 | COMEDY      |
+| What He Doesnt Know        |       2013 | COMEDY      |
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Time to Burn               |       2010 | ACTION      |
+| Where Hope Dies            |       2005 | DRAMA       |
++----------------------------+------------+-------------+
+
+8.SELECT MOVIE_TITLE,MOVIE_YEAR,MOVIE_GENRE FROM MOVIE ORDER BY MOVIE_GENRE ASC, MOVIE_YEAR DESC;
++----------------------------+------------+-------------+
+| MOVIE_TITLE                | MOVIE_YEAR | MOVIE_GENRE |
++----------------------------+------------+-------------+
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Time to Burn               |       2010 | ACTION      |
+| Beatnik Fever              |       2014 | COMEDY      |
+| What He Doesnt Know        |       2013 | COMEDY      |
+| Richard Goodhope           |       2015 | DRAMA       |
+| Constant Companion         |       2015 | DRAMA       |
+| Where Hope Dies            |       2005 | DRAMA       |
+| The Cesar Family Christmas |       2014 | FAMILY      |
++----------------------------+------------+-------------+
+
+9. SELECT MOVIE_NUM,MOVIE_TITLE,PRICE_CODE FROM MOVIE WHERE MOVIE_TITLE LIKE 'R%';
++-----------+------------------+------------+
+| MOVIE_NUM | MOVIE_TITLE      | PRICE_CODE |
++-----------+------------------+------------+
+|      1236 | Richard Goodhope |          2 |
++-----------+------------------+------------+
+
+10. SELECT MOVIE_TITLE,MOVIE_YEAR,MOVIE_COST FROM MOVIE WHERE MOVIE_TITLE LIKE '%hope%' ORDER BY MOVIE_TITLE ASC;
++------------------+------------+------------+
+| MOVIE_TITLE      | MOVIE_YEAR | MOVIE_COST |
++------------------+------------+------------+
+| Richard Goodhope |       2015 |      59.95 |
+| Where Hope Dies  |       2005 |      25.49 |
++------------------+------------+------------+
+
+11.SELECT MOVIE_TITLE,MOVIE_YEAR,MOVIE_GENRE FROM MOVIE WHERE MOVIE_GENRE = 'ACTION';
++--------------------------+------------+-------------+
+| MOVIE_TITLE              | MOVIE_YEAR | MOVIE_GENRE |
++--------------------------+------------+-------------+
+| Smokey Mountain Wildlife |       2011 | ACTION      |
+| Time to Burn             |       2010 | ACTION      |
++--------------------------+------------+-------------+
+
+12.SELECT MOVIE_NUM,MOVIE_TITLE,MOVIE_COST FROM MOVIE WHERE MOVIE_COST > 40;
++-----------+--------------------------+------------+
+| MOVIE_NUM | MOVIE_TITLE              | MOVIE_COST |
++-----------+--------------------------+------------+
+|      1235 | Smokey Mountain Wildlife |      59.95 |
+|      1236 | Richard Goodhope         |      59.95 |
+|      1238 | Constant Companion       |      89.95 |
+|      1245 | Time to Burn             |      45.49 |
+|      1246 | What He Doesnt Know      |      58.29 |
++-----------+--------------------------+------------+
+
+13.SELECT MOVIE_NUM,MOVIE_TITLE,MOVIE_COST,MOVIE_GENRE FROM MOVIE WHERE (MOVIE_GENRE = 'ACTION' OR MOVIE_GENRE = 'COMEDY') AND MOVIE_COST<50 ORDER BY MOVIE_GENRE ASC;
++-----------+---------------+------------+-------------+
+| MOVIE_NUM | MOVIE_TITLE   | MOVIE_COST | MOVIE_GENRE |
++-----------+---------------+------------+-------------+
+|      1245 | Time to Burn  |      45.49 | ACTION      |
+|      1237 | Beatnik Fever |      29.95 | COMEDY      |
++-----------+---------------+------------+-------------+
+
+14.SELECT MEM_NUM, MEM_FNAME, MEM_LNAME, MEM_STREET, MEM_STATE, MEM_BALANCE FROM MEMBERSHIP WHERE (MEM_STATE = 'TN' AND MEM_BALANCE<5 AND MEM_STREET LIKE '%AVENUE');
++---------+-----------+-----------+-----------------------+-----------+-------------+
+| MEM_NUM | MEM_FNAME | MEM_LNAME | MEM_STREET            | MEM_STATE | MEM_BALANCE |
++---------+-----------+-----------+-----------------------+-----------+-------------+
+|     104 | Jamal     | Melendez  | 788 East 145th Avenue | TN        |        0.00 |
+|     112 | Luis      | Trujillo  | 7267 Melvin Avenue    | TN        |        3.00 |
++---------+-----------+-----------+-----------------------+-----------+-------------+
+
+15.SELECT MOVIE_GENRE, COUNT(*) AS "NUMBER OF MOVIES" FROM MOVIE GROUP BY MOVIE_GENRE;
++-------------+------------------+
+| MOVIE_GENRE | NUMBER OF MOVIES |
++-------------+------------------+
+| ACTION      |                2 |
+| COMEDY      |                2 |
+| DRAMA       |                3 |
+| FAMILY      |                1 |
++-------------+------------------+
+
+16.SELECT ROUND(AVG(MOVIE_COST),4) AS 'Average Movie Cost' FROM MOVIE;
++--------------------+
+| Average Movie Cost |
++--------------------+
+|            51.1275 |
++--------------------+
+
+17.SELECT MOVIE_GENRE, ROUND(AVG(MOVIE_COST),4) AS "Average Cost" FROM MOVIE GROUP BY MOVIE_GENRE;
++-------------+--------------+
+| MOVIE_GENRE | Average Cost |
++-------------+--------------+
+| ACTION      |      52.7200 |
+| COMEDY      |      44.1200 |
+| DRAMA       |      58.4633 |
+| FAMILY      |      39.9500 |
++-------------+--------------+
+
+18.SELECT M.MOVIE_TITLE, M.MOVIE_GENRE, P.PRICE_DESCRIPTION, P.PRICE_RENTFEE FROM MOVIE M JOIN PRICE P ON M.PRICE_CODE = P.PRICE_CODE;
++----------------------------+-------------+-------------------+---------------+
+| MOVIE_TITLE                | MOVIE_GENRE | PRICE_DESCRIPTION | PRICE_RENTFEE |
++----------------------------+-------------+-------------------+---------------+
+| The Cesar Family Christmas | FAMILY      | New Release       |          4.00 |
+| Smokey Mountain Wildlife   | ACTION      | Discount          |          2.00 |
+| Richard Goodhope           | DRAMA       | New Release       |          4.00 |
+| Beatnik Fever              | COMEDY      | New Release       |          4.00 |
+| Where Hope Dies            | DRAMA       | Discount          |          2.00 |
+| Time to Burn               | ACTION      | Discount          |          2.00 |
+| What He Doesnt Know        | COMEDY      | Standard          |          2.50 |
++----------------------------+-------------+-------------------+---------------+
+
+19.SELECT M.MOVIE_GENRE , AVG(P.PRICE_RENTFEE) AS "Average Rental Fee" FROM MOVIE M JOIN PRICE P ON M.PRICE_CODE = P.PRICE_CODE GROUP BY M.MOVIE_GENRE;
++-------------+--------------------+
+| MOVIE_GENRE | Average Rental Fee |
++-------------+--------------------+
+| ACTION      |           2.000000 |
+| COMEDY      |           3.250000 |
+| DRAMA       |           3.000000 |
+| FAMILY      |           4.000000 |
++-------------+--------------------+
+
+20.SELECT M.MOVIE_TITLE,ROUND(M.MOVIE_COST/P.PRICE_RENTFEE,2) AS "Breakeven Rentals" FROM MOVIE M JOIN PRICE P ON M.PRICE_CODE = P.PRICE_CODE;
++----------------------------+-------------------+
+| MOVIE_TITLE                | Breakeven Rentals |
++----------------------------+-------------------+
+| The Cesar Family Christmas |              9.99 |
+| Smokey Mountain Wildlife   |             29.98 |
+| Richard Goodhope           |             14.99 |
+| Beatnik Fever              |              7.49 |
+| Where Hope Dies            |             12.75 |
+| Time to Burn               |             22.75 |
+| What He Doesnt Know        |             23.32 |
++----------------------------+-------------------+
+
+21. SELECT MOVIE_TITLE,MOVIE_YEAR FROM MOVIE WHERE PRICE_CODE IS NOT NULL;
++----------------------------+------------+
+| MOVIE_TITLE                | MOVIE_YEAR |
++----------------------------+------------+
+| What He Doesnt Know        |       2013 |
+| The Cesar Family Christmas |       2014 |
+| Richard Goodhope           |       2015 |
+| Beatnik Fever              |       2014 |
+| Smokey Mountain Wildlife   |       2011 |
+| Where Hope Dies            |       2005 |
+| Time to Burn               |       2010 |
++----------------------------+------------+
+
+22.SELECT MOVIE_TITLE,MOVIE_GENRE,MOVIE_COST FROM MOVIE WHERE (MOVIE_COST>44.99 AND MOVIE_COST<49.99);
++--------------+-------------+------------+
+| MOVIE_TITLE  | MOVIE_GENRE | MOVIE_COST |
++--------------+-------------+------------+
+| Time to Burn | ACTION      |      45.49 |
++--------------+-------------+------------+
+
+23.SELECT M.MOVIE_TITLE,P.PRICE_DESCRIPTION,P.PRICE_RENTFEE,M.MOVIE_GENRE FROM MOVIE M JOIN PRICE P ON M.PRICE_CODE = P.PRICE_CODE WHERE M.MOVIE_GENRE IN ('FAMILY','COMEDY','DRAMA');
++----------------------------+-------------------+---------------+-------------+
+| MOVIE_TITLE                | PRICE_DESCRIPTION | PRICE_RENTFEE | MOVIE_GENRE |
++----------------------------+-------------------+---------------+-------------+
+| The Cesar Family Christmas | New Release       |          4.00 | FAMILY      |
+| Richard Goodhope           | New Release       |          4.00 | DRAMA       |
+| Beatnik Fever              | New Release       |          4.00 | COMEDY      |
+| Where Hope Dies            | Discount          |          2.00 | DRAMA       |
+| What He Doesnt Know        | Standard          |          2.50 | COMEDY      |
++----------------------------+-------------------+---------------+-------------+
+
+24.SELECT M.MEM_NUM, M.MEM_FNAME, M.MEM_LNAME, M.MEM_BALANCE FROM MEMBERSHIP M JOIN RENTAL R ON M.MEM_NUM = R.MEM_NUM;
++---------+-----------+-----------+-------------+
+| MEM_NUM | MEM_FNAME | MEM_LNAME | MEM_BALANCE |
++---------+-----------+-----------+-------------+
+|     102 | Tami      | Dawson    |       11.00 |
+|     103 | Curt      | Knight    |        6.00 |
+|     104 | Jamal     | Melendez  |        0.00 |
+|     105 | Iva       | Mcclain   |       15.00 |
+|     105 | Iva       | Mcclain   |       15.00 |
+|     107 | Rosario   | Elliott   |        5.00 |
+|     110 | Lewis     | Rosales   |        0.00 |
+|     111 | Stacy     | Mann      |        8.00 |
+|     111 | Stacy     | Mann      |        8.00 |
++---------+-----------+-----------+-------------+
+
+25.SELECT MIN(M.MEM_BALANCE) AS "Minimum Balance", MAX(M.MEM_BALANCE) AS "Maximim Balance", ROUND(AVG(M.MEM_BALANCE),2) AS "Average Balacne" FROM MEMBERSHIP M JOIN RENTAL R ON M.MEM_NUM = R.MEM_NUM;
++-----------------+-----------------+-----------------+
+| Minimum Balance | Maximim Balance | Average Balacne |
++-----------------+-----------------+-----------------+
+|            0.00 |           15.00 |            7.56 |
++-----------------+-----------------+-----------------+
+
+26.SELECT DR.RENT_NUM, R.RENT_DATE, DR.VID_NUM, M.MOVIE_TITLE, DR.DETAIL_DUEDATE, DR.DETAIL_RETURNDATE FROM DETAILRENTAL DR JOIN RENTAL R   ON DR.RENT_NUM = R.RENT_NUM JOIN VIDEO V    ON DR.VID_NUM  = V.VID_NUM  JOIN MOVIE M    ON V.MOVIE_NUM = M.MOVIE_NUM WHERE DR.DETAIL_RETURNDATE > DR.DETAIL_DUEDATE ORDER BY DR.RENT_NUM, M.MOVIE_TITLE;
++----------+------------+---------+----------------------------+----------------+-------------------+
+| RENT_NUM | RENT_DATE  | VID_NUM | MOVIE_TITLE                | DETAIL_DUEDATE | DETAIL_RETURNDATE |
++----------+------------+---------+----------------------------+----------------+-------------------+
+|     1003 | 2016-03-02 |   54325 | The Cesar Family Christmas | 2016-03-04     | 2016-03-09        |
+|     1003 | 2016-03-02 |   61369 | What He Doesnt Know        | 2016-03-06     | 2016-03-09        |
+|     1003 | 2016-03-02 |   61388 | Where Hope Dies            | 2016-03-06     | 2016-03-09        |
+|     1004 | 2016-03-02 |   44392 | Beatnik Fever              | 2016-03-05     | 2016-03-07        |
+|     1004 | 2016-03-02 |   34367 | Richard Goodhope           | 2016-03-05     | 2016-03-07        |
++----------+------------+---------+----------------------------+----------------+-------------------+
+
+27.SELECT DR.RENT_NUM, R.RENT_DATE, M.MOVIE_TITLE, DR.DETAIL_FEE FROM DETAILRENTAL DR JOIN RENTAL R   ON DR.RENT_NUM = R.RENT_NUM JOIN VIDEO V    ON DR.VID_NUM  = V.VID_NUM JOIN MOVIE M    ON V.MOVIE_NUM = M.MOVIE_NUM WHERE DR.DETAIL_RETURNDATE IS NOT NULL AND DR.DETAIL_RETURNDATE <= DR.DETAIL_DUEDATE;
++----------+------------+--------------------------+------------+
+| RENT_NUM | RENT_DATE  | MOVIE_TITLE              | DETAIL_FEE |
++----------+------------+--------------------------+------------+
+|     1001 | 2016-03-01 | Smokey Mountain Wildlife |       2.00 |
+|     1001 | 2016-03-01 | Richard Goodhope         |       3.50 |
+|     1001 | 2016-03-01 | Time to Burn             |       2.00 |
+|     1002 | 2016-03-01 | Beatnik Fever            |       3.50 |
+|     1004 | 2016-03-02 | Smokey Mountain Wildlife |       2.00 |
+|     1005 | 2016-03-02 | Smokey Mountain Wildlife |       2.00 |
+|     1005 | 2016-03-02 | Beatnik Fever            |       3.50 |
+|     1006 | 2016-03-02 | Richard Goodhope         |       3.50 |
+|     1008 | 2016-03-03 | Richard Goodhope         |       3.50 |
++----------+------------+--------------------------+------------+
+
+28.SELECT M.MOVIE_NUM, M.MOVIE_GENRE, ROUND(AVG(G.AVG_COST),2) AS "Average Cost", M.MOVIE_COST AS "Movie Cost", ROUND((M.MOVIE_COST -G.AVG_COST)/G.AVG_COST * 100,2) AS "Percent Difference" FROM MOVIE M JOIN(SELECT MOVIE_GENRE, AVG(MOVIE_COST) AS AVG_COST FROM MOVIE GROUP BY MOVIE_GENRE) G ON M.MOVIE_GENRE = G.MOVIE_GENRE ORDER BY M.MOVIE_NUM;
++-----------+-------------+--------------+------------+--------------------+
+| MOVIE_NUM | MOVIE_GENRE | Average Cost | Movie Cost | Percent Difference |
++-----------+-------------+--------------+------------+--------------------+
+|      1234 | FAMILY      |        51.13 |      39.95 |               0.00 |
++-----------+-------------+--------------+------------+--------------------+
